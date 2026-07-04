@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: chemrag-api
+    env: python
+    region: frankfurt
+    plan: free
+    rootDir: api
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: BONSAI_URL
+        sync: false
+      - key: HF_TOKEN
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: INDEX_NAME
+        value: chemrag
+      - key: CHUNK_SIZE
+        value: "150"
+      - key: CHUNK_OVERLAP
+        value: "20"
+      - key: TOP_K
+        value: "5"
+      - key: DENSE_WEIGHT
+        value: "0.6"
+      - key: SPARSE_WEIGHT
+        value: "0.4"
